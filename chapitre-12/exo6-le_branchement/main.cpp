@@ -11,7 +11,6 @@ struct Evenement
     string action;
 };
 
-// VARIABLES PRINCIPALES DU PROGRAMME
 int main()
 {
     string mot;
@@ -27,16 +26,15 @@ int main()
     // INITIALISATION DE L'ETAT DU DOCUMENT
     string cheminCourant = document;
 
-    int tempsEcoule = 0;
     int changements = 0;
     int documentSauve = 0;
+    int tempsEcoule = 0;
 
     bool change = false;
     bool etoile = false;
 
     // LECTURE DE TOUS LES EVENEMENTS
     vector<Evenement> evenements;
-
     Evenement evenement;
 
     while (cin >> evenement.seconde >> evenement.action)
@@ -60,11 +58,10 @@ int main()
         {
             string action = evenements[index].action;
 
-            // CAS OU LA PLANCHE EST MODIFIEE
+            // CAS OU LE DOCUMENT EST MODIFIE
             if (action == "CHANGE")
             {
                 changements++;
-
                 change = true;
                 etoile = true;
             }
@@ -72,7 +69,7 @@ int main()
             // CAS D'UNE SAUVEGARDE MANUELLE
             else if (action == "CTRL_S")
             {
-                cout << seconde << " MANUELLE "
+                cout << seconde << " MANUEL "
                      << cheminCourant << " "
                      << changements << "\n";
 
@@ -82,7 +79,7 @@ int main()
                     documentSauve = changements;
                 }
 
-                // LA SAUVEGARDE MANUELLE REUSSIT
+                // REINITIALISATION APRES LA SAUVEGARDE
                 etoile = false;
                 change = false;
                 tempsEcoule = 0;
@@ -97,14 +94,14 @@ int main()
 
             index++;
 
-            // ON ARRETE IMMEDIATEMENT SI L'OUTIL SE FERME
+            // ARRET IMMEDIAT SI L'OUTIL SE FERME
             if (termine)
             {
                 break;
             }
         }
 
-        // ON NE FAIT PAS DE TICK APRES FIN
+        // AUCUN TICK NE DOIT ETRE EFFECTUE APRES FIN
         if (termine)
         {
             break;
@@ -126,14 +123,14 @@ int main()
                      << cheminSecours << " "
                      << changements << "\n";
 
-                // EN MODE NAIF, LA GLUE UTILISE LA FONCTION D'ENREGISTREMENT
+                // EN MODE NAIF, LE CHEMIN COURANT EST MODIFIE
                 if (mode == "NAIF")
                 {
                     cheminCourant = cheminSecours;
                     etoile = false;
                 }
 
-                // LA SAUVEGARDE AUTOMATIQUE EST TERMINEE
+                // REINITIALISATION APRES LE SECOURS
                 change = false;
                 tempsEcoule = 0;
             }
@@ -142,7 +139,7 @@ int main()
         seconde++;
     }
 
-    // AFFICHAGE DES INFORMATIONS FINALES
+    // AFFICHAGE DU BILAN FINAL
     cout << "FIN " << fin << "\n";
 
     cout << "CHEMIN_COURANT "
@@ -164,7 +161,7 @@ int main()
          << documentSauve << " SUR "
          << changements << "\n";
 
-    // CALCUL DES CHANGEMENTS NON ENREGISTRES DANS LE DOCUMENT ORIGINAL
+    // CALCUL DES MODIFICATIONS ABSENTES DU DOCUMENT ORIGINAL
     int horsDocument = changements - documentSauve;
 
     cout << "HORS_DOCUMENT "
