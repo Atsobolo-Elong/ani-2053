@@ -35,11 +35,11 @@ int main() {
 
     int secondes;
     int valeur;
-    int cout;
+    int coutCorrection;
 
     // LECTURE DES NOTES
     while (cin >> heure >> genre >> secondes
-              >> valeur >> cout >> nom) {
+              >> valeur >> coutCorrection >> nom) {
 
         // IGNORER LES HESITATIONS DE MOINS DE 3 SECONDES
         if (genre == "HESITATION" && secondes < 3) {
@@ -84,7 +84,7 @@ int main() {
             corrections.push_back({
                 nom,
                 valeur,
-                cout,
+                coutCorrection,
                 position
             });
         }
